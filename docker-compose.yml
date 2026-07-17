@@ -1,0 +1,23 @@
+version: "3.9"
+
+# ── Quick PostgreSQL for local dev ────────────────────────────────────────────
+# Usage:  docker compose up -d
+# Then set in .env:
+#   DATABASE_URL=postgresql://postgres:password@localhost:5432/rag_teaching
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: rag_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER:     postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB:       rag_teaching
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+volumes:
+  pg_data:
